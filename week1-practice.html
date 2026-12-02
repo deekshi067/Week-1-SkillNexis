@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 1 – HTML, CSS, JavaScript Basics</title>
+
+<!--
+  Week 1 Practice Questions (all in ONE file)
+  1. Personal portfolio page using HTML & CSS ........ #home, #about, #skills
+  2. Responsive navigation bar ........................ <header> + hamburger menu
+  3. JavaScript form validation script ................ #contact form
+  4. Landing page for an e-commerce site .............. #shop section
+  5. Flexbox or Grid for layout design ................ Flexbox (navbar, hero) + Grid (skills, products)
+-->
+
+<style>
+  /* ---------- Base ---------- */
+  :root {
+    --blue: #1f3bff;
+    --teal: #0f766e;
+    --gold: #c19200;
+    --dark: #1b2b34;
+    --light: #f6f7fb;
+    --white: #ffffff;
+    --text: #1f2933;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: var(--light);
+    line-height: 1.6;
+  }
+  section { padding: 80px 8% 60px; }
+  h2.title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2rem;
+    color: var(--dark);
+  }
+  h2.title::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 4px;
+    background: var(--gold);
+    margin: 10px auto 0;
+    border-radius: 2px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s;
+  }
+  .btn:hover { background: #162bcc; }
+  .btn:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* ---------- 2. Responsive navigation bar (Flexbox) ---------- */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: var(--dark);
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  }
+  .navbar {
+    display: flex;                    /* Flexbox */
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 8%;
+  }
+  .logo { color: var(--white); font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    color: #d5dde2;
+    text-decoration: none;
+    font-weight: 500;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .nav-links a:hover { color: var(--white); border-color: var(--gold); }
+  .menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 1.8rem;
+    cursor: pointer;
+  }
+
+  /* ---------- 1. Portfolio: Hero (Flexbox) ---------- */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding-top: 120px;
+    background: linear-gradient(135deg, #ffffff 55%, #e7ecff 100%);
+  }
+  .hero-text h1 { font-size: 2.8rem; color: var(--dark); line-height: 1.2; }
+  .hero-text h1 em { color: var(--blue); font-style: normal; }
+  .hero-text p { margin: 16px 0 28px; max-width: 480px; font-size: 1.1rem; }
+  .avatar {
+    flex: 0 0 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    display: grid;
+    place-items: center;
+    color: var(--white);
+    font-size: 5rem;
+    font-weight: 700;
+    border: 8px solid var(--gold);
+  }
+
+  /* About */
+  #about { background: var(--white); }
+  #about p { max-width: 760px; margin: 0 auto 14px; text-align: center; }
+
+  /* ---------- 5. CSS Grid: Skills ---------- */
+  .skills-grid {
+    display: grid;                                    /* Grid */
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+  }
+  .skill {
+    background: var(--white);
+    border-top: 5px solid var(--teal);
+    border-radius: 8px;
+    padding: 22px 12px;
+    text-align: center;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+
+  /* ---------- 4. E-commerce landing page ---------- */
+  #shop { background: var(--white); }
+  .shop-banner {
+    background: var(--dark);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 40px 30px;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .shop-banner h3 { font-size: 2rem; margin-bottom: 8px; }
+  .shop-banner p { margin-bottom: 20px; color: #d5dde2; }
+  .shop-banner .btn { background: var(--gold); color: #1b1b1b; font-weight: 600; }
+  .product-grid {
+    display: grid;                                    /* Grid */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  .product {
+    background: var(--light);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    display: flex;                                    /* Flexbox inside card */
+    flex-direction: column;
+  }
+  .product .img {
+    height: 150px;
+    display: grid;
+    place-items: center;
+    font-size: 3.5rem;
+    background: #e7ecff;
+  }
+  .product .info { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .product .price { color: var(--teal); font-weight: 700; font-size: 1.1rem; }
+  .product .btn { margin-top: auto; padding: 10px; text-align: center; }
+  #cart-count { font-weight: 600; text-align: center; margin-top: 24px; }
+
+  /* ---------- 3. Form validation ---------- */
+  .form-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.1);
+  }
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .field input, .field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #cfd6dc;
+    border-radius: 6px;
+    font: inherit;
+  }
+  .field.invalid input, .field.invalid textarea { border-color: #c0392b; }
+  .field.valid input, .field.valid textarea { border-color: #1e8449; }
+  .error { color: #c0392b; font-size: .85rem; min-height: 1.2em; margin-top: 4px; }
+  #form-success {
+    display: none;
+    margin-top: 16px;
+    padding: 12px;
+    background: #e6f4ea;
+    color: #1e8449;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  footer {
+    background: var(--dark);
+    color: #d5dde2;
+    text-align: center;
+    padding: 20px;
+  }
+
+  /* ---------- Responsive (mobile) ---------- */
+  @media (max-width: 768px) {
+    .menu-btn { display: block; }
+    .nav-links {
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      flex-direction: column;
+      gap: 0;
+      background: var(--dark);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .3s ease;
+    }
+    .nav-links.open { max-height: 320px; }
+    .nav-links li { text-align: center; }
+    .nav-links a { display: block; padding: 14px; border-bottom: none; }
+    #home { flex-direction: column-reverse; text-align: center; padding-top: 110px; }
+    .hero-text h1 { font-size: 2.1rem; }
+    .avatar { flex-basis: auto; width: 200px; height: 200px; font-size: 4rem; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ============ 2. RESPONSIVE NAVIGATION BAR ============ -->
+<header>
+  <nav class="navbar">
+    <a href="#home" class="logo">Deekshitha<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ============ 1. PERSONAL PORTFOLIO PAGE ============ -->
+<section id="home">
+  <div class="hero-text">
+    <h1>Hi, I'm <em>Deekshitha Reddy</em><br>Aspiring Web Developer</h1>
+    <p>B.Tech Computer Science student building responsive, user-friendly websites with HTML, CSS and JavaScript.</p>
+    <a href="#contact" class="btn">Contact me</a>
+  </div>
+  <div class="avatar" aria-hidden="true">DR</div>
+</section>
+
+<section id="about">
+  <h2 class="title">About Me</h2>
+  <p>I am a B.Tech Computer Science and Engineering student who enjoys software and web development.</p>
+  <p>I learn quickly, adapt easily, and enjoy working in a team. My goal is to start a career in the IT industry and grow into a skilled software professional.</p>
+</section>
+
+<!-- Grid layout for skills -->
+<section id="skills">
+  <h2 class="title">My Skills</h2>
+  <div class="skills-grid">
+    <div class="skill">HTML</div>
+    <div class="skill">CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">Java</div>
+    <div class="skill">MongoDB</div>
+  </div>
+</section>
+
+<!-- ============ 4. E-COMMERCE LANDING PAGE ============ -->
+<section id="shop">
+  <h2 class="title">Online Store</h2>
+
+  <div class="shop-banner">
+    <h3>Year-End Sale: Up to 40% Off</h3>
+    <p>Free delivery on orders above ₹999.</p>
+    <a href="#products" class="btn">Shop now</a>
+  </div>
+
+  <div class="product-grid" id="products">
+    <div class="product">
+      <div class="img">🎧</div>
+      <div class="info">
+        <h4>Wireless Headphones</h4>
+        <span class="price">₹1,499</span>
+        <button class="btn add-cart">Add to cart</button>
+      </div>
+    </div>
+    <div class="product">
+      <div class="img">⌚</div>
+      <div class="info">
+        <h4>Smart Watch</h4>
+        <span class="price">₹2,299</span>
+        <button class="btn add-cart">Add to cart</button>
+      </div>
+    </div>
+    <div class="product">
+      <div class="img">🎒</div>
+      <div class="info">
+        <h4>Laptop Backpack</h4>
+        <span class="price">₹899</span>
+        <button class="btn add-cart">Add to cart</button>
+      </div>
+    </div>
+    <div class="product">
+      <div class="img">⌨️</div>
+      <div class="info">
+        <h4>Mechanical Keyboard</h4>
+        <span class="price">₹1,999</span>
+        <button class="btn add-cart">Add to cart</button>
+      </div>
+    </div>
+  </div>
+  <p id="cart-count">Items in cart: 0</p>
+</section>
+
+<!-- ============ 3. JAVASCRIPT FORM VALIDATION ============ -->
+<section id="contact">
+  <h2 class="title">Contact Me</h2>
+  <div class="form-wrap">
+    <form id="contactForm" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Your full name">
+        <div class="error"></div>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com">
+        <div class="error"></div>
+      </div>
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" placeholder="10-digit mobile number">
+        <div class="error"></div>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Minimum 8 characters">
+        <div class="error"></div>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" rows="4" placeholder="Write your message (at least 10 characters)"></textarea>
+        <div class="error"></div>
+      </div>
+      <button type="submit" class="btn">Send message</button>
+      <div id="form-success">Form submitted successfully!</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Deekshitha Reddy. Built with HTML, CSS &amp; JavaScript.</p>
+</footer>
+
+<script>
+  /* ---------- Responsive nav toggle ---------- */
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+  });
+  navLinks.querySelectorAll("a").forEach(link =>
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", false);
+    })
+  );
+
+  /* ---------- Add to cart counter ---------- */
+  let cart = 0;
+  document.querySelectorAll(".add-cart").forEach(btn => {
+    btn.addEventListener("click", () => {
+      cart++;
+      document.getElementById("cart-count").textContent = "Items in cart: " + cart;
+    });
+  });
+
+  /* ---------- Form validation ---------- */
+  const form = document.getElementById("contactForm");
+
+  const rules = {
+    name: v => v.trim().length >= 3 ? "" : "Name must be at least 3 characters.",
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "Enter a valid email address.",
+    phone: v => /^[6-9]\d{9}$/.test(v) ? "" : "Enter a valid 10-digit mobile number.",
+    password: v => /^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(v)
+      ? "" : "Use at least 8 characters with letters and numbers.",
+    message: v => v.trim().length >= 10 ? "" : "Message must be at least 10 characters."
+  };
+
+  function validateField(id) {
+    const input = document.getElementById(id);
+    const field = input.parentElement;
+    const error = field.querySelector(".error");
+    const msg = rules[id](input.value);
+
+    error.textContent = msg;
+    field.classList.toggle("invalid", msg !== "");
+    field.classList.toggle("valid", msg === "");
+    return msg === "";
+  }
+
+  // Validate live when the user leaves or edits a field
+  Object.keys(rules).forEach(id => {
+    const input = document.getElementById(id);
+    input.addEventListener("blur", () => validateField(id));
+    input.addEventListener("input", () => {
+      if (input.parentElement.classList.contains("invalid")) validateField(id);
+    });
+  });
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const success = document.getElementById("form-success");
+    success.style.display = "none";
+
+    // Run every check (don't stop at the first failure)
+    const allValid = Object.keys(rules).map(validateField).every(Boolean);
+
+    if (allValid) {
+      success.style.display = "block";
+      form.reset();
+      form.querySelectorAll(".field").forEach(f => f.classList.remove("valid", "invalid"));
+    }
+  });
+</script>
+
+</body>
+</html>
